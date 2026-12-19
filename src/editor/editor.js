@@ -1,5 +1,5 @@
 import { loadAll, loadImage } from '../core/assets.js';
-import { DECOR_ASSETS, ACT_ASSETS } from '../data/assetManifest.js';
+import { DECOR_ASSETS, ACT_ASSETS, FOREGROUND_ASSETS } from '../data/assetManifest.js';
 import { ACT1_LEVELS } from '../data/levels/act1.js';
 import { ACT2_LEVELS } from '../data/levels/act2.js';
 import { ACT3_LEVELS } from '../data/levels/act3.js';
@@ -44,7 +44,7 @@ function renderCustomThumbs() {
 
 function autoScatterDecor(config, map) {
   const out = [];
-  const prefix = 'assets/acts/act' + config.id.charAt(0) + '/';
+  const prefix = 'decor/assets/act' + config.id.charAt(0) + '/';
   const avail = Array.from(map.keys()).filter(k => k.startsWith(prefix)).map(p => ({ path: p, img: map.get(p) })).filter(d => d.img);
   const count = Math.max(16, Math.floor(config.width / 180));
   let cursor = 120;
@@ -131,10 +131,13 @@ function getSelected() {
 async function buildFrontPalette() {
   const wrap = $('frontThumbs');
   if (!wrap) return;
-  let paths = [];
+  let paths = FOREGROUND_ASSETS.slice();
   try {
     const res = await fetch('/api/assets?prefix=' + encodeURIComponent(FRONT_PREFIX), { cache: 'no-store' });
-    if (res.ok) { const list = await res.json(); if (Array.isArray(list) && list.length) paths = list; }
+    if (res.ok) {
+      const list = await res.json();
+      if (Array.isArray(list) && list.length) paths = list;
+    }
   } catch {}
   const missing = paths.filter(p => !assetsMap.has(p));
   if (missing.length) {
@@ -159,7 +162,7 @@ async function buildPalette() {
   const wrap = $('thumbs');
   wrap.innerHTML = '';
   const actNow = act;
-  const prefix = 'assets/acts/act' + actNow + '/';
+  const prefix = 'decor/assets/act' + actNow + '/';
   let paths = DECOR_ASSETS.filter(p => p.startsWith(prefix));
   try {
     const res = await fetch('/api/assets?prefix=' + encodeURIComponent(prefix), { cache: 'no-store' });
@@ -207,8 +210,8 @@ function loadLevel() {
   width = cfg.width;
   height = cfg.height;
   selected = null;
-  const list = ACT_ASSETS['act' + act] || [];
-  const bgPath = list[0];
+  const list = ACT_ASSETS['АКТ ' + act] || [];
+  const bgPath = list.find(p => /Задний план/i.test(p)) || list[0];
   bgImg = assetsMap.get(bgPath) || null;
   const ch = stage.clientHeight || 720;
   view = { x: 0, y: 0, zoom: Math.max(0.3, Math.min(1, (ch - 20) / height)) };
@@ -367,6 +370,23 @@ async function saveNow() {
       retryTimer = setTimeout(saveNow, 2000);
     }
   });
+}
+
+async function saveWithFilePicker() {
+  await saveNow();
+  if (!window.showSaveFilePicker) return;
+  try {
+    const handle = await window.showSaveFilePicker({
+      suggestedName: 'sherwood-levels.json',
+      types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }]
+    });
+    const writable = await handle.createWritable();
+    await writable.write(JSON.stringify(loadOnlyOverrides(), null, 2));
+    await writable.close();
+    setStatus('Сохранено в файл ' + new Date().toLocaleTimeString());
+  } catch (e) {
+    if (e && e.name !== 'AbortError') setStatus('Сохранение в файл отменено или ошибка');
+  }
 }
 
 window.addEventListener('pagehide', () => {
@@ -655,7 +675,7 @@ $('helpClose').addEventListener('click', () => helpEl.classList.remove('show'));
 helpEl.addEventListener('click', e => { if (e.target === helpEl) helpEl.classList.remove('show'); });
 document.querySelectorAll('#enemyBtns button').forEach(b => b.addEventListener('click', () => addEnemy(b.dataset.enemy)));
 $('fit').addEventListener('click', fitView);
-$('save').addEventListener('click', saveNow);
+$('save').addEventListener('click', saveWithFilePicker);
 $('reset').addEventListener('click', () => {
   if (!confirm('Вернуть уровень ' + cfg.id + ' к базовой версии? Текущие правки уровня будут удалены.')) return;
   clearTimeout(saveTimer); clearTimeout(retryTimer); dirty = false;
@@ -819,7 +839,7 @@ $('down').addEventListener('click', () => {
 $('dup').addEventListener('click', duplicateSelected);
 $('del').addEventListener('click', removeSelected);
 
-const bgPaths = Object.values(ACT_ASSETS).flat();
+const bgPaths = Object.values(ACT_ASSETS).flat().filter(p => /Задний план/i.test(p));
 const tilePaths = Object.values(ACT_TILES).flatMap(t => Object.values(t));
 const loadPaths = [...new Set([...DECOR_ASSETS, ...tilePaths, ...bgPaths])];
 Promise.all([
