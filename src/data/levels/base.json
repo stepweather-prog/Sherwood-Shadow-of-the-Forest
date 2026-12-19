@@ -1,0 +1,1753 @@
+{
+  "1-1": {
+    "platforms": [
+      {
+        "x": 3,
+        "y": 630,
+        "w": 689,
+        "h": 95,
+        "type": "solid",
+        "flipX": true,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_001.png",
+        "vx": 3,
+        "vy": 592,
+        "vw": 704,
+        "vh": 145
+      },
+      {
+        "x": 804,
+        "y": 606,
+        "w": 408,
+        "h": 90,
+        "type": "solid",
+        "flipX": false,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_004.png",
+        "vx": 801,
+        "vy": 603,
+        "vw": 413,
+        "vh": 120
+      },
+      {
+        "x": 1181,
+        "y": 601,
+        "w": 475,
+        "h": 52,
+        "type": "solid",
+        "flipX": false,
+        "flipY": false,
+        "path": "decor/assets/act1/АКТ 1. Опушка, Вырубка и Затопленные Шах_003.png",
+        "vx": 1176,
+        "vy": 567,
+        "vw": 485,
+        "vh": 120
+      },
+      {
+        "x": 1649,
+        "y": 613,
+        "w": 126,
+        "h": 100,
+        "type": "solid",
+        "flipX": false,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_000.png",
+        "vx": 1637,
+        "vy": 592,
+        "vw": 142,
+        "vh": 120
+      },
+      {
+        "x": 1853,
+        "y": 547,
+        "w": 408,
+        "h": 90,
+        "type": "solid",
+        "flipX": true,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_004.png",
+        "vx": 1851,
+        "vy": 544,
+        "vw": 413,
+        "vh": 120
+      },
+      {
+        "x": 2276,
+        "y": 467,
+        "w": 269,
+        "h": 60,
+        "type": "solid",
+        "flipX": false,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_004.png",
+        "vx": 2274,
+        "vy": 465,
+        "vw": 272,
+        "vh": 80
+      },
+      {
+        "x": 2614,
+        "y": 392,
+        "w": 157,
+        "h": 62,
+        "type": "solid",
+        "flipX": false,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_000.png",
+        "vx": 2602,
+        "vy": 391,
+        "vw": 176,
+        "vh": 75
+      },
+      {
+        "x": 2804,
+        "y": 287,
+        "w": 126,
+        "h": 63,
+        "type": "solid",
+        "flipX": false,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_000.png",
+        "vx": 2795,
+        "vy": 286,
+        "vw": 142,
+        "vh": 76
+      },
+      {
+        "x": 3072,
+        "y": 290,
+        "w": 241,
+        "h": 100,
+        "type": "solid",
+        "flipX": false,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_000.png",
+        "vx": 3054,
+        "vy": 288,
+        "vw": 271,
+        "vh": 120
+      },
+      {
+        "x": 3025,
+        "y": 595,
+        "w": 1170,
+        "h": 104,
+        "type": "solid",
+        "flipX": false,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист 1.1 Модули шахты и оврага (Ravine  _002.png",
+        "vx": 3025,
+        "vy": 554,
+        "vw": 1170,
+        "vh": 145
+      },
+      {
+        "x": 4275,
+        "y": 601,
+        "w": 408,
+        "h": 71,
+        "type": "solid",
+        "flipX": false,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_004.png",
+        "vx": 4272,
+        "vy": 598,
+        "vw": 413,
+        "vh": 95
+      },
+      {
+        "x": 4686,
+        "y": 598,
+        "w": 408,
+        "h": 63,
+        "type": "solid",
+        "flipX": true,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_004.png",
+        "vx": 4684,
+        "vy": 596,
+        "vw": 413,
+        "vh": 85
+      },
+      {
+        "x": 4451,
+        "y": 228,
+        "w": 263,
+        "h": 74,
+        "type": "solid",
+        "flipX": false,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_000.png",
+        "vx": 4432,
+        "vy": 226,
+        "vw": 295,
+        "vh": 89
+      },
+      {
+        "x": 4225,
+        "y": 266,
+        "w": 194,
+        "h": 52,
+        "type": "solid",
+        "flipX": true,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_000.png",
+        "vx": 4215,
+        "vy": 265,
+        "vw": 218,
+        "vh": 62
+      },
+      {
+        "x": 3952,
+        "y": 373,
+        "w": 167,
+        "h": 71,
+        "type": "solid",
+        "flipX": false,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_000.png",
+        "vx": 3940,
+        "vy": 371,
+        "vw": 188,
+        "vh": 85
+      },
+      {
+        "x": 3582,
+        "y": 499,
+        "w": 334,
+        "h": 47,
+        "type": "solid",
+        "flipX": false,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_004.png",
+        "vx": 3579,
+        "vy": 497,
+        "vw": 338,
+        "vh": 63
+      },
+      {
+        "x": 5219,
+        "y": 558,
+        "w": 1180,
+        "h": 144,
+        "type": "solid",
+        "flipX": false,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_001.png",
+        "vx": 5193,
+        "vy": 500,
+        "vw": 1206,
+        "vh": 219
+      },
+      {
+        "x": 6001,
+        "y": 186,
+        "w": 350,
+        "h": 63,
+        "type": "solid",
+        "flipX": false,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_000.png",
+        "vx": 5942,
+        "vy": 179,
+        "vw": 432,
+        "vh": 76
+      },
+      {
+        "x": 5482,
+        "y": 273,
+        "w": 350,
+        "h": 47,
+        "type": "solid",
+        "flipX": false,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_004.png",
+        "vx": 5475,
+        "vy": 278,
+        "vw": 375,
+        "vh": 63
+      },
+      {
+        "x": 684,
+        "y": 616,
+        "w": 128,
+        "h": 33,
+        "type": "solid",
+        "flipX": false,
+        "flipY": false,
+        "path": "decor/assets/act1/АКТ 1. Опушка, Вырубка и Затопленные Шах_002.png",
+        "vx": 684,
+        "vy": 603,
+        "vw": 128,
+        "vh": 36
+      },
+      {
+        "x": 6371,
+        "y": 564,
+        "w": 812,
+        "h": 43,
+        "type": "solid",
+        "flipX": false,
+        "flipY": false,
+        "path": "decor/assets/act1/АКТ 1. Опушка, Вырубка и Затопленные Шах_003.png",
+        "vx": 6375,
+        "vy": 521,
+        "vw": 828,
+        "vh": 120
+      },
+      {
+        "x": 7169,
+        "y": 600,
+        "w": 829,
+        "h": 207,
+        "type": "solid",
+        "flipX": false,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_003.png",
+        "vx": 7169,
+        "vy": 599,
+        "vw": 829,
+        "vh": 208
+      },
+      {
+        "x": 7992,
+        "y": 602,
+        "w": 898,
+        "h": 203,
+        "type": "solid",
+        "flipX": false,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_003.png",
+        "vx": 7992,
+        "vy": 601,
+        "vw": 898,
+        "vh": 204
+      },
+      {
+        "x": 8938,
+        "y": 460,
+        "w": 505,
+        "h": 64,
+        "type": "solid",
+        "flipX": false,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_000.png",
+        "vx": 8901,
+        "vy": 459,
+        "vw": 567,
+        "vh": 77
+      },
+      {
+        "x": 9620,
+        "y": 364,
+        "w": 408,
+        "h": 43,
+        "type": "solid",
+        "flipX": false,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_004.png",
+        "vx": 9617,
+        "vy": 362,
+        "vw": 413,
+        "vh": 58
+      },
+      {
+        "x": 10118,
+        "y": 599,
+        "w": 408,
+        "h": 46,
+        "type": "solid",
+        "flipX": true,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_004.png",
+        "vx": 10115,
+        "vy": 597,
+        "vw": 413,
+        "vh": 62
+      },
+      {
+        "x": 10556,
+        "y": 688,
+        "w": 937,
+        "h": 165,
+        "type": "solid",
+        "flipX": false,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист 1.1 Модули шахты и оврага (Ravine  _002.png",
+        "vx": 10547,
+        "vy": 540,
+        "vw": 937,
+        "vh": 229
+      },
+      {
+        "x": 11102,
+        "y": 689,
+        "w": 1157,
+        "h": 152,
+        "type": "solid",
+        "flipX": true,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист 1.1 Модули шахты и оврага (Ravine  _002.png",
+        "vx": 11100,
+        "vy": 549,
+        "vw": 1157,
+        "vh": 211
+      },
+      {
+        "x": 12385,
+        "y": 599,
+        "w": 408,
+        "h": 90,
+        "type": "solid",
+        "flipX": false,
+        "flipY": false,
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_004.png",
+        "vx": 12382,
+        "vy": 596,
+        "vw": 413,
+        "vh": 120
+      }
+    ],
+    "decor": [
+      {
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_003.png",
+        "x": -1,
+        "y": 699,
+        "w": 399,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_003.png",
+        "x": 394,
+        "y": 699,
+        "w": 407,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_003.png",
+        "x": 799,
+        "y": 699,
+        "w": 403,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_003.png",
+        "x": 1193,
+        "y": 698,
+        "w": 402,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_003.png",
+        "x": 1594,
+        "y": 702,
+        "w": 609,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_003.png",
+        "x": 2195,
+        "y": 699,
+        "w": 606,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_003.png",
+        "x": 2796,
+        "y": 697,
+        "w": 608,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_003.png",
+        "x": 3400,
+        "y": 698,
+        "w": 603,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_003.png",
+        "x": 4000,
+        "y": 697,
+        "w": 700,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_003.png",
+        "x": 4698,
+        "y": 697,
+        "w": 601,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_003.png",
+        "x": 5296,
+        "y": 698,
+        "w": 608,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_003.png",
+        "x": 5901,
+        "y": 697,
+        "w": 498,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/АКТ 1. Опушка, Вырубка и Затопленные Шах_001.png",
+        "x": 149,
+        "y": 521,
+        "w": 144,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист 1.2 Черная смола и утопленники (Tar_006.png",
+        "x": 56,
+        "y": 545,
+        "w": 233,
+        "h": 94,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_004.png",
+        "x": 1040,
+        "y": 553,
+        "w": 58,
+        "h": 52,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_004.png",
+        "x": 1048,
+        "y": 532,
+        "w": 101,
+        "h": 73,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_004.png",
+        "x": 1099,
+        "y": 529,
+        "w": 65,
+        "h": 73,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_006.png",
+        "x": 1114,
+        "y": 551,
+        "w": 68,
+        "h": 52,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_006.png",
+        "x": 4059,
+        "y": 575,
+        "w": 118,
+        "h": 82,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист 1.2 Черная смола и утопленники (Tar_003.png",
+        "x": 4310,
+        "y": 486,
+        "w": 82,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_000.png",
+        "x": 4457,
+        "y": 40,
+        "w": 64,
+        "h": 203,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_005.png",
+        "x": 3572,
+        "y": 559,
+        "w": 263,
+        "h": 93,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_004.png",
+        "x": 3531,
+        "y": 541,
+        "w": 152,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_004.png",
+        "x": 3460,
+        "y": 549,
+        "w": 138,
+        "h": 107,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист 1.2 Черная смола и утопленники (Tar_000.png",
+        "x": 3632,
+        "y": 355,
+        "w": 97,
+        "h": 144,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист В Конструктор шахт и построек (Для _003.png",
+        "x": 12461,
+        "y": 297,
+        "w": 330,
+        "h": 306,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_004.png",
+        "x": 6104,
+        "y": 443,
+        "w": 152,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_004.png",
+        "x": 6072,
+        "y": 496,
+        "w": 87,
+        "h": 70,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_001.png",
+        "x": 5386,
+        "y": 506,
+        "w": 107,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_001.png",
+        "x": 4957,
+        "y": 603,
+        "w": 107,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/АКТ 1. Опушка, Вырубка и Затопленные Шах_001.png",
+        "x": 5613,
+        "y": 440,
+        "w": 144,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/АКТ 1. Опушка, Вырубка и Затопленные Шах_000.png",
+        "x": 5874,
+        "y": 364,
+        "w": 132,
+        "h": 197,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист 1.2 Черная смола и утопленники (Tar_001.png",
+        "x": 4730,
+        "y": 598,
+        "w": 177,
+        "h": 46,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_000.png",
+        "x": 5013,
+        "y": 271,
+        "w": 82,
+        "h": 341,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист 1.1 Модули шахты и оврага (Ravine  _000.png",
+        "x": 5233,
+        "y": 276,
+        "w": 266,
+        "h": 231,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_005.png",
+        "x": 2076,
+        "y": 428,
+        "w": 159,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/АКТ 1. Опушка, Вырубка и Затопленные Шах_000.png",
+        "x": 2292,
+        "y": 330,
+        "w": 78,
+        "h": 144,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/АКТ 1. Опушка, Вырубка и Затопленные Шах_001.png",
+        "x": 3036,
+        "y": 543,
+        "w": 144,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_000.png",
+        "x": 2992,
+        "y": 487,
+        "w": 87,
+        "h": 213,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист 1.2 Черная смола и утопленники (Tar_001.png",
+        "x": 3696,
+        "y": 485,
+        "w": 203,
+        "h": 32,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_001.png",
+        "x": 3707,
+        "y": 503,
+        "w": 107,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_002.png",
+        "x": 4287,
+        "y": 223,
+        "w": 43,
+        "h": 46,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_003.png",
+        "x": 3800,
+        "y": 460,
+        "w": 85,
+        "h": 44,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист 1.2 Черная смола и утопленники (Tar_001.png",
+        "x": 5917,
+        "y": 542,
+        "w": 217,
+        "h": 59,
+        "flipX": true,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_003.png",
+        "x": 0,
+        "y": 403,
+        "w": 199,
+        "h": 299,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист А Тайлсет геометрии (Пол, стены, ск_003.png",
+        "x": 0,
+        "y": 2,
+        "w": 199,
+        "h": 410,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_000.png",
+        "x": 151,
+        "y": 337,
+        "w": 100,
+        "h": 386,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_001.png",
+        "x": 1,
+        "y": 405,
+        "w": 159,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_005.png",
+        "x": 945,
+        "y": 524,
+        "w": 150,
+        "h": 80,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_006.png",
+        "x": 2079,
+        "y": 489,
+        "w": 87,
+        "h": 64,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_003.png",
+        "x": 2148,
+        "y": 498,
+        "w": 52,
+        "h": 56,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_004.png",
+        "x": 2153,
+        "y": 493,
+        "w": 70,
+        "h": 57,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_004.png",
+        "x": 1601,
+        "y": 557,
+        "w": 70,
+        "h": 61,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист 1.2 Черная смола и утопленники (Tar_000.png",
+        "x": 905,
+        "y": 431,
+        "w": 100,
+        "h": 171,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_001.png",
+        "x": 701,
+        "y": 616,
+        "w": 107,
+        "h": 94,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_004.png",
+        "x": 470,
+        "y": 541,
+        "w": 98,
+        "h": 73,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_001.png",
+        "x": 1544,
+        "y": 625,
+        "w": 107,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_001.png",
+        "x": 1092,
+        "y": 621,
+        "w": 107,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_004.png",
+        "x": 4252,
+        "y": 219,
+        "w": 73,
+        "h": 41,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_005.png",
+        "x": 4389,
+        "y": 512,
+        "w": 232,
+        "h": 87,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_001.png",
+        "x": 4462,
+        "y": 233,
+        "w": 125,
+        "h": 69,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_006.png",
+        "x": 4482,
+        "y": 202,
+        "w": 97,
+        "h": 36,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/АКТ 1. Опушка, Вырубка и Затопленные Шах_001.png",
+        "x": 4490,
+        "y": 525,
+        "w": 134,
+        "h": 79,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/imagefree-17.png",
+        "x": 3,
+        "y": 3,
+        "w": 1278,
+        "h": 818,
+        "flipX": false,
+        "flipY": false,
+        "front": true
+      },
+      {
+        "path": "decor/assets/act1/imagefree-17.png",
+        "x": 1357,
+        "y": -7,
+        "w": 1282,
+        "h": 821,
+        "flipX": false,
+        "flipY": false,
+        "front": true
+      },
+      {
+        "path": "decor/assets/act1/imagefree-17.png",
+        "x": 2554,
+        "y": 0,
+        "w": 1286,
+        "h": 822,
+        "flipX": false,
+        "flipY": false,
+        "front": true
+      },
+      {
+        "path": "decor/assets/act1/imagefree-17.png",
+        "x": 3837,
+        "y": 26,
+        "w": 1264,
+        "h": 789,
+        "flipX": false,
+        "flipY": false,
+        "front": true
+      },
+      {
+        "path": "decor/assets/act1/imagefree-17.png",
+        "x": 5102,
+        "y": -3,
+        "w": 1296,
+        "h": 818,
+        "flipX": false,
+        "flipY": false,
+        "front": true
+      },
+      {
+        "path": "decor/assets/act1/imagefree-179.png",
+        "x": 1284,
+        "y": -23,
+        "w": 1344,
+        "h": 843,
+        "flipX": false,
+        "flipY": false,
+        "front": true
+      },
+      {
+        "path": "decor/assets/act1/imagefree-179.png",
+        "x": -52,
+        "y": -32,
+        "w": 1441,
+        "h": 855,
+        "flipX": false,
+        "flipY": false,
+        "front": true
+      },
+      {
+        "path": "decor/assets/act1/imagefree-179.png",
+        "x": 2566,
+        "y": -37,
+        "w": 1365,
+        "h": 862,
+        "flipX": false,
+        "flipY": false,
+        "front": true
+      },
+      {
+        "path": "decor/assets/act1/imagefree-179.png",
+        "x": 3837,
+        "y": -61,
+        "w": 1362,
+        "h": 887,
+        "flipX": false,
+        "flipY": false,
+        "front": true
+      },
+      {
+        "path": "decor/assets/act1/imagefree-179.png",
+        "x": 5097,
+        "y": -21,
+        "w": 1350,
+        "h": 837,
+        "flipX": false,
+        "flipY": false,
+        "front": true
+      },
+      {
+        "path": "decor/assets/act1/Лист 1.2 Черная смола и утопленники (Tar_003.png",
+        "x": 7410,
+        "y": 404,
+        "w": 184,
+        "h": 218,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_005.png",
+        "x": 7589,
+        "y": 477,
+        "w": 423,
+        "h": 126,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист 1.2 Черная смола и утопленники (Tar_001.png",
+        "x": 7224,
+        "y": 579,
+        "w": 304,
+        "h": 74,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_001.png",
+        "x": 6897,
+        "y": 605,
+        "w": 349,
+        "h": 94,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_001.png",
+        "x": 6769,
+        "y": 607,
+        "w": 185,
+        "h": 94,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_001.png",
+        "x": 6411,
+        "y": 610,
+        "w": 446,
+        "h": 83,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_001.png",
+        "x": 6523,
+        "y": 605,
+        "w": 209,
+        "h": 94,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_001.png",
+        "x": 7122,
+        "y": 605,
+        "w": 107,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_004.png",
+        "x": 7154,
+        "y": 556,
+        "w": 112,
+        "h": 94,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_004.png",
+        "x": 7905,
+        "y": 489,
+        "w": 152,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_004.png",
+        "x": 7828,
+        "y": 489,
+        "w": 152,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_004.png",
+        "x": 7919,
+        "y": 498,
+        "w": 100,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист 1.2 Черная смола и утопленники (Tar_000.png",
+        "x": 7470,
+        "y": 333,
+        "w": 198,
+        "h": 273,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_000.png",
+        "x": 8476,
+        "y": 188,
+        "w": 129,
+        "h": 422,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_002.png",
+        "x": 8593,
+        "y": 492,
+        "w": 90,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_003.png",
+        "x": 8412,
+        "y": 483,
+        "w": 108,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_006.png",
+        "x": 8463,
+        "y": 537,
+        "w": 112,
+        "h": 63,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист 1.2 Черная смола и утопленники (Tar_006.png",
+        "x": 8861,
+        "y": 600,
+        "w": 250,
+        "h": 213,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист 1.1 Модули шахты и оврага (Ravine  _001.png",
+        "x": 9099,
+        "y": 628,
+        "w": 351,
+        "h": 163,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист 1.1 Модули шахты и оврага (Ravine  _001.png",
+        "x": 9427,
+        "y": 629,
+        "w": 351,
+        "h": 156,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист 1.2 Черная смола и утопленники (Tar_006.png",
+        "x": 9755,
+        "y": 596,
+        "w": 263,
+        "h": 213,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/АКТ 1. Опушка, Вырубка и Затопленные Шах_002.png",
+        "x": 9990,
+        "y": 615,
+        "w": 324,
+        "h": 182,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/АКТ 1. Опушка, Вырубка и Затопленные Шах_002.png",
+        "x": 10244,
+        "y": 618,
+        "w": 313,
+        "h": 178,
+        "flipX": false,
+        "flipY": false,
+        "front": true
+      },
+      {
+        "path": "decor/assets/act1/АКТ 1. Опушка, Вырубка и Затопленные Шах_000.png",
+        "x": 10371,
+        "y": 284,
+        "w": 145,
+        "h": 320,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_004.png",
+        "x": 10523,
+        "y": 599,
+        "w": 152,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист 1.2 Черная смола и утопленники (Tar_003.png",
+        "x": 11246,
+        "y": 442,
+        "w": 135,
+        "h": 181,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_006.png",
+        "x": 11807,
+        "y": 504,
+        "w": 204,
+        "h": 194,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_003.png",
+        "x": 11709,
+        "y": 481,
+        "w": 163,
+        "h": 218,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_002.png",
+        "x": 11651,
+        "y": 504,
+        "w": 133,
+        "h": 193,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_002.png",
+        "x": 11725,
+        "y": 570,
+        "w": 110,
+        "h": 130,
+        "flipX": true,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист Б Массовка для наполнения комнат (Р_004.png",
+        "x": 11614,
+        "y": 579,
+        "w": 152,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/АКТ 1. Опушка, Вырубка и Затопленные Шах_001.png",
+        "x": 11920,
+        "y": 515,
+        "w": 231,
+        "h": 179,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/imagefree-17.png",
+        "x": 6315,
+        "y": -6,
+        "w": 928,
+        "h": 805,
+        "flipX": false,
+        "flipY": false,
+        "front": true
+      },
+      {
+        "path": "decor/assets/act1/imagefree-17.png",
+        "x": 7231,
+        "y": -6,
+        "w": 1610,
+        "h": 806,
+        "flipX": false,
+        "flipY": false,
+        "front": true
+      },
+      {
+        "path": "decor/assets/act1/imagefree-179.png",
+        "x": 7111,
+        "y": -5,
+        "w": 1797,
+        "h": 814,
+        "flipX": false,
+        "flipY": false,
+        "front": true
+      },
+      {
+        "path": "decor/assets/act1/imagefree-179.png",
+        "x": 10499,
+        "y": 0,
+        "w": 1366,
+        "h": 810,
+        "flipX": false,
+        "flipY": false,
+        "front": true
+      },
+      {
+        "path": "decor/assets/act1/imagefree-179.png",
+        "x": 11638,
+        "y": -2,
+        "w": 1155,
+        "h": 811,
+        "flipX": false,
+        "flipY": false,
+        "front": true
+      },
+      {
+        "path": "decor/assets/act1/Лист 1.2 Черная смола и утопленники (Tar_001.png",
+        "x": 6348,
+        "y": 703,
+        "w": 304,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист 1.2 Черная смола и утопленники (Tar_001.png",
+        "x": 6546,
+        "y": 710,
+        "w": 304,
+        "h": 120,
+        "flipX": true,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист 1.2 Черная смола и утопленники (Tar_001.png",
+        "x": 6662,
+        "y": 710,
+        "w": 304,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист 1.2 Черная смола и утопленники (Tar_001.png",
+        "x": 6839,
+        "y": 691,
+        "w": 313,
+        "h": 129,
+        "flipX": true,
+        "flipY": true,
+        "front": false
+      },
+      {
+        "path": "decor/assets/act1/Лист 1.2 Черная смола и утопленники (Tar_001.png",
+        "x": 6967,
+        "y": 702,
+        "w": 304,
+        "h": 120,
+        "flipX": false,
+        "flipY": false,
+        "front": false
+      }
+    ],
+    "enemies": [
+      {
+        "type": "melee",
+        "x": 827,
+        "y": 472,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "type": "ranged",
+        "x": 1260,
+        "y": 472,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "type": "flyer",
+        "x": 1548,
+        "y": 469,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "type": "tank",
+        "x": 2379,
+        "y": 306,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "type": "melee",
+        "x": 1950,
+        "y": 421,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "type": "ranged",
+        "x": 4858,
+        "y": 464,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "type": "flyer",
+        "x": 2603,
+        "y": 266,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "type": "ranged",
+        "x": 3172,
+        "y": 157,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "type": "melee",
+        "x": 3192,
+        "y": 519,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "type": "ranged",
+        "x": 4010,
+        "y": 241,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "type": "ranged",
+        "x": 4668,
+        "y": 468,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "type": "tank",
+        "x": 4576,
+        "y": 66,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "type": "tank",
+        "x": 5303,
+        "y": 336,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "type": "tank",
+        "x": 6024,
+        "y": 21,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "type": "flyer",
+        "x": 5636,
+        "y": 149,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "type": "flyer",
+        "x": 7766,
+        "y": 463,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "type": "melee",
+        "x": 8143,
+        "y": 468,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "type": "ranged",
+        "x": 9107,
+        "y": 329,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "type": "tank",
+        "x": 8566,
+        "y": 440,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "type": "flyer",
+        "x": 10192,
+        "y": 464,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "type": "flyer",
+        "x": 9811,
+        "y": 233,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "type": "flyer",
+        "x": 10370,
+        "y": 469,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "type": "tank",
+        "x": 11420,
+        "y": 535,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "type": "tank",
+        "x": 11031,
+        "y": 532,
+        "flipX": false,
+        "flipY": false
+      },
+      {
+        "type": "melee",
+        "x": 12448,
+        "y": 472,
+        "flipX": false,
+        "flipY": false
+      }
+    ],
+    "playerSpawn": {
+      "x": 405,
+      "y": 535
+    },
+    "exit": {
+      "x": 12580,
+      "y": 437,
+      "w": 86,
+      "h": 159
+    },
+    "width": 12800,
+    "__t": 1797680126252
+  }
+}
