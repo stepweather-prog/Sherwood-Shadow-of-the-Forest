@@ -27,11 +27,10 @@ export class Enemy {
     // hysteresis: don't flip facing on tiny changes
     if (Math.abs(dx) > 12) this.facing = dx > 0 ? 1 : -1;
     if (this.type === 'flyer') {
-      // fly toward player horizontally, slight vertical
-      this.vx = this.facing * this.speed;
-      this.vy = (player.y - this.y) * 1.5;
-      this.x += this.vx * dt;
-      this.y += this.vy * dt;
+      // walk on platforms instead of flying toward player
+      if (dist < 400 && dist > 40) this.vx = this.facing * this.speed;
+      else this.vx = 0;
+      resolvePlatform(this, platforms, dt);
     } else {
       // chase if close
       if (dist < 400 && dist > 40) this.vx = this.facing * this.speed;
