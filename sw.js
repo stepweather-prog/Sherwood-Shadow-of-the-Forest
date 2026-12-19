@@ -1,4 +1,4 @@
-const CACHE = 'sherwood-v1';
+const CACHE = 'sherwood-v1.1';
 const SHELL = [
   './',
   './index.html',
