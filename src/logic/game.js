@@ -4,7 +4,7 @@ import { ACT2_LEVELS } from '../data/levels/act2.js';
 import { ACT3_LEVELS } from '../data/levels/act3.js';
 import { ACT4_LEVELS } from '../data/levels/act4.js';
 import { ACT5_LEVELS } from '../data/levels/act5.js';
-import { Level } from './level.js?v=15';
+import { Level } from './level.js?v=16';
 
 export const DIFFICULTIES = [
   { key: 'easy', label: 'Лёгкая', mul: 0.6 },
