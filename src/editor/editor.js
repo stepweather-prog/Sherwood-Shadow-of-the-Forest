@@ -1,5 +1,5 @@
 import { loadAll, loadImage } from '../core/assets.js';
-import { DECOR_ASSETS, ACT_ASSETS, FOREGROUND_ASSETS } from '../data/assetManifest.js';
+import { DECOR_ASSETS, ACT_ASSETS } from '../data/assetManifest.js';
 import { ACT1_LEVELS } from '../data/levels/act1.js';
 import { ACT2_LEVELS } from '../data/levels/act2.js';
 import { ACT3_LEVELS } from '../data/levels/act3.js';
@@ -10,7 +10,7 @@ import { loadAllOverrides, loadOnlyOverrides, saveAllOverrides, loadAllBases, sa
 import { assignEnemySprites } from '../data/bestiary.js?v=2';
 
 const CUSTOM_KEY = 'sherwood_custom_assets_v1';
-const FRONT_PREFIX = 'assets/foreground/';
+const FRONT_PREFIX = 'decor/assets/foreground/';
 function getCustomStore() {
   try { const a = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch { return []; }
 }
@@ -138,7 +138,7 @@ function getSelected() {
 async function buildFrontPalette() {
   const wrap = $('frontThumbs');
   if (!wrap) return;
-  let paths = FOREGROUND_ASSETS.slice();
+  let paths = DECOR_ASSETS.filter(p => p.startsWith(FRONT_PREFIX));
   try {
     const res = await fetch('/api/assets?prefix=' + encodeURIComponent(FRONT_PREFIX), { cache: 'no-store' });
     if (res.ok) {
@@ -535,7 +535,6 @@ function render() {
   }
   drawFrontDecor(ctx, fake);
   ctx.restore();
-
   if (gpActive) {
     ctx.save();
     ctx.strokeStyle = '#ffd24a';
@@ -593,31 +592,81 @@ function pollGamepad() {
     gpButtons[i] = now;
   }
   gpAxes = gp.axes.slice(0, 4).map(v => (Math.abs(v) < 0.2 ? 0 : v));
+  // move cursor with right stick, pan with left stick
   const cw = stage.clientWidth, ch = stage.clientHeight;
   gpCursor.x = Math.max(0, Math.min(cw, gpCursor.x + gpAxes[2] * 12));
   gpCursor.y = Math.max(0, Math.min(ch, gpCursor.y + gpAxes[3] * 12));
+  // pan view with left stick
   view.x = Math.max(0, view.x + gpAxes[0] * 8);
   view.y = Math.max(0, view.y + gpAxes[1] * 8);
-  if (gpButtons[6]) view.zoom = Math.max(0.1, view.zoom * 0.99);
-  if (gpButtons[7]) view.zoom = Math.min(4, view.zoom * 1.01);
+  // zoom on L1/L2 shoulder buttons (only when not dragging)
+  if (!drag) {
+    if (gpButtons[4]) view.zoom = Math.min(4, view.zoom * 1.01);
+    if (gpButtons[6]) view.zoom = Math.max(0.1, view.zoom * 0.99);
+  }
 }
 function handleGamepadEditor() {
   if (!gpActive || !ready) return;
   const w = screenToWorld(gpCursor.x, gpCursor.y);
   const hit = objectAt(w.x, w.y);
-  if (hit) window.__gpHover = hit; else window.__gpHover = null;
-  if (gpPressed.has(0)) {
+  // hover highlight
+  if (hit && (!selected || selected.kind !== hit.kind || selected.index !== hit.index)) {
+    window.__gpHover = hit;
+  } else if (!hit) {
+    window.__gpHover = null;
+  }
+  if (gpPressed.has(0)) { // Cross: select
     gpPressed.delete(0);
     if (hit) { selected = hit; updateSelPanel(); }
   }
-  if (gpPressed.has(1)) {
+  if (gpPressed.has(1)) { // Circle: delete
     gpPressed.delete(1);
-    if (selected) removeSelected();
+    if (selected) { removeSelected(); }
   }
-  if (gpPressed.has(9)) {
+  if (gpPressed.has(9)) { // Options: toggle hints
     gpPressed.delete(9);
     showGpHints = !showGpHints;
     try { localStorage.setItem('sherwood_gp_hints', showGpHints ? '1' : '0'); } catch {}
+    const btn = $('gpHintsBtn');
+    if (btn) btn.textContent = showGpHints ? 'Подсказки геймпада: вкл' : 'Подсказки геймпада: выкл';
+  }
+  // drag/resize with right trigger (R2)
+  if (gpButtons[7]) {
+    if (!drag) {
+      if (hit) { selected = hit; updateSelPanel(); }
+      const h = selected ? handleAt(gpCursor.x, gpCursor.y) : null;
+      const obj = getSelected();
+      if (h && obj) {
+        drag = { type: 'resize', handle: h, start: { x: obj.x, y: obj.y, w: obj.w, h: obj.h }, wx: w.x, wy: w.y };
+      } else if (obj) {
+        drag = { type: 'move', start: { x: obj.x, y: obj.y }, wx: w.x, wy: w.y };
+      }
+    } else {
+      const obj = getSelected();
+      if (obj && drag.type === 'move') {
+        obj.x = Math.round(drag.start.x + (w.x - drag.wx));
+        obj.y = Math.round(drag.start.y + (w.y - drag.wy));
+      } else if (obj && drag.type === 'resize') {
+        const dx = w.x - drag.wx, dy = w.y - drag.wy;
+        const s = drag.start, h = drag.handle;
+        const min = (selected.kind === 'platform' || selected.kind === 'exit') ? 20 : 8;
+        let x = s.x, y = s.y, ww = s.w, hh = s.h;
+        if (h.includes('e')) ww = s.w + dx;
+        if (h.includes('s')) hh = s.h + dy;
+        if (h.includes('w')) { ww = s.w - dx; x = s.x + dx; }
+        if (h.includes('n')) { hh = s.h - dy; y = s.y + dy; }
+        if (ww < min) { if (h.includes('w')) x = s.x + s.w - min; ww = min; }
+        if (hh < min) { if (h.includes('n')) y = s.y + s.h - min; hh = min; }
+        obj.x = Math.round(x); obj.y = Math.round(y);
+        obj.w = Math.round(ww); obj.h = Math.round(hh);
+      }
+      updateSelPanel();
+    }
+  } else {
+    if (drag && (drag.type === 'move' || drag.type === 'resize')) {
+      scheduleSave();
+      drag = null;
+    }
   }
 }
 function loop() {
