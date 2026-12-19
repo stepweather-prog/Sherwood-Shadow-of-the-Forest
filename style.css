@@ -1,6 +1,0 @@
-html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #FFFFFF; }
-#app { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
-canvas { display: block; }
-#loading { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-family: sans-serif; color: #0D0D0D; }
-#editorBtn { display: none; position: absolute; left: 50%; bottom: 48px; transform: translateX(-50%); z-index: 10; padding: 10px 18px; font: bold 16px sans-serif; color: #fff; background: #1E6FBF; border: none; border-radius: 6px; cursor: pointer; }
-#editorBtn:hover { background: #2a82d6; }
