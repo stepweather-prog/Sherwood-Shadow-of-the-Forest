@@ -1,5 +1,5 @@
 import { Player } from './player.js';
-import { Enemy } from './enemies.js';
+import { Enemy } from './enemies.js?v=2';
 import { Arrow } from './projectiles.js';
 import { getLevelOverride } from '../data/levelStore.js?v=3';
 import { assignEnemySprites } from '../data/bestiary.js?v=2';
