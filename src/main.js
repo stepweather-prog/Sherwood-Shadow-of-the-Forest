@@ -3,7 +3,7 @@ import { Input } from './core/input.js';
 import { Loop } from './core/loop.js';
 import { Camera } from './core/camera.js';
 import { Game } from './logic/game.js?v=14';
-import { renderFrame } from './render/renderer.js?v=8';
+import { renderFrame } from './render/renderer.js?v=9';
 import { loadAll, loadImage } from './core/assets.js';
 import { ACT_ASSETS, DECOR_ASSETS } from './data/assetManifest.js';
 import { loadFileOverrides, loadAllOverrides } from './data/levelStore.js?v=3';
@@ -252,10 +252,12 @@ function ensureEnemySprites(lvl) {
   }).catch(() => { for (const p of need) pendingSprites.delete(p); });
 }
 
+let touchUI = null;
 const loop = new Loop((dt) => {
   input.pollGamepad();
   ensureEnemySprites(game.level);
   editorBtn.style.display = (game.state === 'menu' && loaded) ? 'block' : 'none';
+  if (touchUI) touchUI.update(game.state);
   const inMenu = game.state === 'menu' || game.state === 'actSelect' || game.state === 'levelSelect';
   if (inMenu !== musicWanted) {
     musicWanted = inMenu;
@@ -312,29 +314,111 @@ const loop = new Loop((dt) => {
 });
 
 loop.start();
-// click to start from menu
-container.addEventListener('click', () => {
-  if (game.state === 'menu') game.state = 'actSelect';
-});
-// touch controls: simple on-screen buttons
-setupTouch(container, input);
+// touch controls and menu taps
+setupScreenTouch(container, input);
 
-function setupTouch(container, input) {
-  const btn = (label, x, y, w, h, onDown, onUp) => {
+function setupScreenTouch(container, input) {
+  const root = document.createElement('div');
+  root.id = 'touchUI';
+  root.style.cssText = 'position:absolute;inset:0;pointer-events:none;display:none;z-index:5;';
+  container.appendChild(root);
+  const mk = (label, style, onDown, onUp) => {
     const el = document.createElement('button');
     el.textContent = label;
-    el.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;opacity:0.5;border-radius:8px;border:none;background:#0D0D0D;color:#fff;font-size:14px;`;
-    el.addEventListener('touchstart', e => { e.preventDefault(); onDown(); });
-    el.addEventListener('touchend', e => { e.preventDefault(); onUp && onUp(); });
-    el.addEventListener('mousedown', e => { e.preventDefault(); onDown(); });
-    el.addEventListener('mouseup', e => { onUp && onUp(); });
-    container.appendChild(el);
+    el.style.cssText = 'position:absolute;width:64px;height:64px;border-radius:50%;border:none;background:rgba(13,13,13,0.55);color:#fff;font-size:24px;line-height:1;touch-action:none;user-select:none;-webkit-user-select:none;pointer-events:auto;' + style;
+    let pid = null;
+    const down = e => {
+      e.preventDefault(); e.stopPropagation();
+      if (pid !== null) return;
+      pid = e.pointerId;
+      try { el.setPointerCapture(pid); } catch {}
+      onDown();
+    };
+    const up = e => {
+      if (pid === null) return;
+      if (e && e.pointerId !== undefined && e.pointerId !== pid) return;
+      e.preventDefault(); e.stopPropagation();
+      pid = null;
+      onUp && onUp();
+    };
+    el.addEventListener('pointerdown', down);
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+    el.addEventListener('lostpointercapture', up);
+    root.appendChild(el);
+    return el;
   };
-  const w = () => container.clientWidth;
-  const h = () => container.clientHeight;
-  // left/right
-  btn('◀', 10, h() - 90, 60, 60, () => { input.touch.left = true; }, () => { input.touch.left = false; });
-  btn('▶', 80, h() - 90, 60, 60, () => { input.touch.right = true; }, () => { input.touch.right = false; });
-  btn('⤒', w() - 140, h() - 90, 60, 60, () => { input.touch.jump = true; }, () => { input.touch.jump = false; });
-  btn('🏹', w() - 70, h() - 90, 60, 60, () => { input.touch.shoot = true; }, () => { input.touch.shoot = false; });
+  mk('◀', 'left:14px;bottom:24px;', () => { input.touch.left = true; }, () => { input.touch.left = false; });
+  mk('▶', 'left:90px;bottom:24px;', () => { input.touch.right = true; }, () => { input.touch.right = false; });
+  mk('⤒', 'right:96px;bottom:24px;', () => { input.touch.jump = true; }, () => { input.touch.jump = false; });
+  mk('🏹', 'right:22px;bottom:24px;', () => { input.touch.shoot = true; }, () => { input.touch.shoot = false; });
+  const pauseBtn = mk('⏸', 'right:22px;bottom:100px;width:48px;height:48px;font-size:18px;', () => {
+    if (game.state === 'playing') game.state = 'paused';
+    else if (game.state === 'paused') game.state = 'playing';
+  }, () => {});
+  touchUI = {
+    update(state) {
+      const show = state === 'playing' || state === 'paused';
+      root.style.display = show ? 'block' : 'none';
+      pauseBtn.textContent = state === 'paused' ? '▶' : '⏸';
+      if (!show) {
+        input.touch.left = input.touch.right = input.touch.jump = input.touch.shoot = false;
+      }
+    },
+  };
+
+  // taps in menus and result screens
+  container.addEventListener('pointerdown', e => {
+    if (e.target && e.target.closest && (e.target.closest('#touchUI') || e.target.closest('#editorBtn'))) return;
+    const r = container.getBoundingClientRect();
+    onScreenTap(e.clientX - r.left, e.clientY - r.top);
+  });
+
+  function onScreenTap(x, y) {
+    const { w, h } = size;
+    const st = game.state;
+    if (st === 'menu') {
+      if (Math.abs(y - (h / 2 + 84)) < 18 && Math.abs(x - w / 2) < 200) {
+        if (x < w / 2 - 60) game.setDifficulty('easy');
+        else if (x > w / 2 + 60) game.setDifficulty('nightmare');
+        else game.setDifficulty('normal');
+        return;
+      }
+      game.state = 'actSelect';
+    } else if (st === 'actSelect') {
+      if (y > h - 70) { game.state = 'menu'; return; }
+      const acts = game.acts();
+      for (let i = 0; i < acts.length; i++) {
+        if (Math.abs(y - (120 + i * 40)) < 20 && x > w / 2 - 220 && x < w / 2 + 220) {
+          game.selectedAct = i + 1;
+          game.state = 'levelSelect';
+          return;
+        }
+      }
+    } else if (st === 'levelSelect') {
+      if (y > h - 70) { game.state = 'actSelect'; return; }
+      const parts = game.parts(game.selectedAct);
+      for (let i = 0; i < parts.length; i++) {
+        if (Math.abs(y - (120 + i * 40)) < 20 && x > w / 2 - 220 && x < w / 2 + 220) {
+          game.selectedPart = i;
+          game.startLevel(game.selectedAct, game.selectedPart);
+          return;
+        }
+      }
+    } else if (st === 'complete') {
+      if (x > w - 110 && y < 70) { game.state = 'menu'; return; }
+      const parts = game.parts(game.selectedAct);
+      if (game.selectedPart + 1 < parts.length) {
+        game.selectedPart++;
+        game.startLevel(game.selectedAct, game.selectedPart);
+      } else {
+        game.state = 'menu';
+      }
+    } else if (st === 'failed') {
+      if (x > w - 110 && y < 70) { game.state = 'menu'; return; }
+      game.startLevel(game.selectedAct, game.selectedPart);
+    } else if (st === 'paused') {
+      game.state = 'playing';
+    }
+  }
 }
