@@ -73,6 +73,7 @@ let bgImg = null;
 let selected = null;
 let view = { x: 0, y: 0, zoom: 0.6 };
 let drag = null;
+const activePointers = new Map();
 let saveTimer = null;
 let ready = false;
 let gpIndex = null;
@@ -432,14 +433,14 @@ function screenToWorld(mx, my) {
   return { x: view.x + mx / view.zoom, y: view.y + my / view.zoom };
 }
 
-function handleAt(mx, my) {
+function handleAt(mx, my, tol = 8) {
   if (!selected || selected.kind === 'enemy' || selected.kind === 'spawn') return null;
   const obj = getSelected();
   if (!obj) return null;
   const sx = (obj.x - view.x) * view.zoom, sy = (obj.y - view.y) * view.zoom;
   const sw = obj.w * view.zoom, sh = obj.h * view.zoom;
   for (const h of handlePoints(sx, sy, sw, sh)) {
-    if (Math.abs(mx - h.x) <= 8 && Math.abs(my - h.y) <= 8) return h.name;
+    if (Math.abs(mx - h.x) <= tol && Math.abs(my - h.y) <= tol) return h.name;
   }
   return null;
 }
@@ -676,19 +677,36 @@ function loop() {
   requestAnimationFrame(loop);
 }
 
+function pinchData() {
+  const pts = Array.from(activePointers.values());
+  if (pts.length < 2) return null;
+  const a = pts[0], b = pts[1];
+  return { d: Math.hypot(b.x - a.x, b.y - a.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 };
+}
+
 canvas.addEventListener('pointerdown', e => {
   if (!ready) return;
+  const isTouch = e.pointerType === 'touch' || e.pointerType === 'pen';
+  activePointers.set(e.pointerId, { x: e.offsetX, y: e.offsetY });
   try { canvas.setPointerCapture(e.pointerId); } catch {}
+  // two fingers: pinch zoom and pan
+  if (isTouch && activePointers.size === 2) {
+    if (drag && drag.type !== 'pan') scheduleSave();
+    const pd = pinchData();
+    drag = { type: 'pinch', pid: null, d0: pd.d, mx0: pd.mx, my0: pd.my, zoom0: view.zoom, wx: view.x + pd.mx / view.zoom, wy: view.y + pd.my / view.zoom };
+    return;
+  }
+  if (activePointers.size > 2) return;
   const mx = e.offsetX, my = e.offsetY;
   const w = screenToWorld(mx, my);
   if (e.button === 1 || e.button === 2 || e.altKey) {
-    drag = { type: 'pan', mx, my, vx: view.x, vy: view.y };
+    drag = { type: 'pan', pid: e.pointerId, mx, my, vx: view.x, vy: view.y };
     return;
   }
-  const h = handleAt(mx, my);
+  const h = handleAt(mx, my, isTouch ? 22 : 8);
   if (h) {
     const obj = getSelected();
-    drag = { type: 'resize', handle: h, start: { x: obj.x, y: obj.y, w: obj.w, h: obj.h }, wx: w.x, wy: w.y };
+    drag = { type: 'resize', pid: e.pointerId, handle: h, start: { x: obj.x, y: obj.y, w: obj.w, h: obj.h }, wx: w.x, wy: w.y };
     return;
   }
   const hit = objectAt(w.x, w.y);
@@ -696,16 +714,27 @@ canvas.addEventListener('pointerdown', e => {
     selected = hit;
     updateSelPanel();
     const obj = getSelected();
-    drag = { type: 'move', start: { x: obj.x, y: obj.y }, wx: w.x, wy: w.y };
+    drag = { type: 'move', pid: e.pointerId, start: { x: obj.x, y: obj.y }, wx: w.x, wy: w.y };
   } else {
     selected = null;
     updateSelPanel();
-    drag = { type: 'pan', mx, my, vx: view.x, vy: view.y };
+    drag = { type: 'pan', pid: e.pointerId, mx, my, vx: view.x, vy: view.y };
   }
 });
 
 canvas.addEventListener('pointermove', e => {
+  if (activePointers.has(e.pointerId)) activePointers.set(e.pointerId, { x: e.offsetX, y: e.offsetY });
   if (!drag) return;
+  if (drag.type === 'pinch') {
+    const pd = pinchData();
+    if (!pd) return;
+    const z = Math.max(0.1, Math.min(4, drag.zoom0 * (pd.d / (drag.d0 || 1))));
+    view.zoom = z;
+    view.x = drag.wx - pd.mx / z;
+    view.y = drag.wy - pd.my / z;
+    return;
+  }
+  if (drag.pid !== e.pointerId) return;
   const mx = e.offsetX, my = e.offsetY;
   if (drag.type === 'pan') {
     view.x = drag.vx - (mx - drag.mx) / view.zoom;
@@ -735,10 +764,20 @@ canvas.addEventListener('pointermove', e => {
   updateSelPanel();
 });
 
-canvas.addEventListener('pointerup', () => {
-  if (drag && drag.type !== 'pan') scheduleSave();
+function endPointer(e) {
+  activePointers.delete(e.pointerId);
+  if (!drag) return;
+  if (drag.type === 'pinch') {
+    if (activePointers.size < 2) drag = null;
+    return;
+  }
+  if (drag.pid !== e.pointerId) return;
+  if (drag.type !== 'pan') scheduleSave();
   drag = null;
-});
+}
+canvas.addEventListener('pointerup', endPointer);
+canvas.addEventListener('pointercancel', endPointer);
+canvas.addEventListener('lostpointercapture', endPointer);
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 canvas.addEventListener('wheel', e => {
   e.preventDefault();
@@ -797,6 +836,15 @@ $('helpBtn').addEventListener('click', () => helpEl.classList.toggle('show'));
 $('helpClose').addEventListener('click', () => helpEl.classList.remove('show'));
 helpEl.addEventListener('click', e => { if (e.target === helpEl) helpEl.classList.remove('show'); });
 document.querySelectorAll('#enemyBtns button').forEach(b => b.addEventListener('click', () => addEnemy(b.dataset.enemy)));
+function zoomBy(f) {
+  const mx = stage.clientWidth / 2, my = stage.clientHeight / 2;
+  const wx = view.x + mx / view.zoom, wy = view.y + my / view.zoom;
+  view.zoom = Math.max(0.1, Math.min(4, view.zoom * f));
+  view.x = wx - mx / view.zoom;
+  view.y = wy - my / view.zoom;
+}
+$('zoomIn').addEventListener('click', () => zoomBy(1.25));
+$('zoomOut').addEventListener('click', () => zoomBy(0.8));
 $('fit').addEventListener('click', fitView);
 $('save').addEventListener('click', saveWithFilePicker);
 $('reset').addEventListener('click', () => {
