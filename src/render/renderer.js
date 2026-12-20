@@ -2,7 +2,7 @@ import { drawLevel, drawFrontDecor } from './drawLevel.js?v=6';
 import { ACT_ASSETS } from '../data/assetManifest.js';
 import { drawPlayer } from './drawPlayer.js?v=4';
 import { drawEnemies, drawArrows } from './drawEnemies.js?v=4';
-import { drawHUD, drawMenu, drawActSelect, drawPartSelect, drawComplete, drawFailed } from './drawUI.js?v=4';
+import { drawHUD, drawMenu, drawActSelect, drawPartSelect, drawComplete, drawFailed } from './drawUI.js?v=5';
 
 const tileCache = new Map();
 function getSeamlessTile(bg) {
@@ -129,7 +129,7 @@ export function renderFrame(ctx, game, camera, viewW, viewH, heroImg, assetsMap,
       ctx.fillStyle = '#0D0D0D';
       ctx.font = 'bold 24px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('Пауза (P)', viewW / 2, viewH / 2);
+      ctx.fillText('Пауза (P) — тапните, чтобы продолжить', viewW / 2, viewH / 2);
       ctx.textAlign = 'left';
     }
   }
