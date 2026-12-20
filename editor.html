@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Sherwood — редактор уровней</title>
   <style>
     * { box-sizing: border-box; }
@@ -51,10 +51,12 @@
     <button id="addSolid">+ Платформа</button>
     <button id="addBridge">+ Мост</button>
     <button id="addOneway">+ One-way</button>
+    <button id="zoomOut" title="Отдалить">−</button>
+    <button id="zoomIn" title="Приблизить">+</button>
     <button id="fit">Весь уровень</button>
     <button id="helpBtn">Подсказка</button>
-    <button id="save">Сохранить</button>
     <button id="gpHintsBtn">Подсказки геймпада: вкл</button>
+    <button id="save">Сохранить</button>
     <button id="reset" title="Удалить правки уровня и вернуть его базовую версию">К базовой</button>
     <button id="makeBase" title="Сделать текущий вид уровня его базовой версией">Сделать базовой</button>
     <button id="export">Экспорт</button>
@@ -108,7 +110,8 @@
       </div>
       <div class="hint">
         ЛКМ — выбрать / тащить (декор, платформы, враги, спавн героя). Ручки — менять ширину и высоту отдельно.<br>
-        Пустое место — панорама. Колесо — зум.<br>
+        Пустое место — панорама. Колесо или кнопки −/+ — зум.<br>
+        Сенсор: один палец — выбрать / тащить / ручки; два пальца — зум и панорама.<br>
         Стрелки — сдвиг на 1 px (Shift — 10 px).<br>
         Изменения сохраняются в файл проекта и в браузер; игра берёт их оттуда. В браузере (PWA, GitHub) всё работает через локальное хранилище; «Сделать базовой» и «К базовой» тоже работают в браузере.
       </div>
@@ -121,7 +124,8 @@
       <ul>
         <li><b>ЛКМ</b> — выбрать объект или тащить его.</li>
         <li>Пустое место + <b>ЛКМ</b>, средняя/правая кнопка или Alt — панорама.</li>
-        <li><b>Колесо</b> — зум.</li>
+        <li><b>Колесо</b> или кнопки <b>−/+</b> — зум.</li>
+        <li><b>Сенсорный экран</b>: один палец — выбрать / тащить / ручки; два пальца — зум и панорама.</li>
         <li><b>Ручки</b> у выбранного объекта — менять ширину и высоту; у декора, платформ и выхода — за любую сторону.</li>
         <li><b>Стрелки</b> — сдвиг на 1 px, <b>Shift+стрелки</b> — на 10 px.</li>
         <li><b>Delete / Backspace</b> — удалить выбранное (кроме спавна и выхода).</li>
@@ -143,7 +147,7 @@
       <button id="helpClose">Понятно</button>
     </div>
   </div>
-  <script type="module" src="src/editor/editor.js?v=30"></script>
+  <script type="module" src="src/editor/editor.js?v=31"></script>
   <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>
 </body>
 </html>
