@@ -29,7 +29,7 @@ export function drawMenu(ctx, game, viewW, viewH, bg) {
   ctx.fillStyle = '#FFFFFF';
   ctx.font = '16px sans-serif';
   ctx.fillText('Платформер-лучник. 5 актов × 5 частей.', viewW / 2, viewH / 2 - 20);
-  ctx.fillText('Нажмите Enter или тапните для выбора акта', viewW / 2, viewH / 2 + 20);
+  ctx.fillText('Нажмите Enter или тапните по экрану для выбора акта', viewW / 2, viewH / 2 + 20);
   const diffs = ['1 — Лёгкая', '2 — Средняя', '3 — Кошмар'];
   ctx.font = '15px sans-serif';
   const cur = game.difficultyInfo();
@@ -37,6 +37,9 @@ export function drawMenu(ctx, game, viewW, viewH, bg) {
   ctx.fillText('Сложность: ' + cur.label + ' (урон врагов ×' + cur.mul + ')', viewW / 2, viewH / 2 + 58);
   ctx.fillStyle = '#E0E0E0';
   ctx.fillText(diffs.join('   '), viewW / 2, viewH / 2 + 84);
+  ctx.font = '13px sans-serif';
+  ctx.fillStyle = '#8FD0FF';
+  ctx.fillText('Тап по строке сложности — выбрать', viewW / 2, viewH / 2 + 108);
   ctx.restore();
   ctx.textAlign = 'left';
 }
@@ -57,7 +60,7 @@ export function drawActSelect(ctx, game, viewW, viewH) {
     ctx.fillText((i + 1) + '. ' + a.name, viewW / 2, y);
   });
   ctx.fillStyle = '#555';
-  ctx.fillText('Стрелки вверх/вниз + Enter', viewW / 2, viewH - 40);
+  ctx.fillText('Стрелки вверх/вниз + Enter или тап по строке; тап внизу — назад', viewW / 2, viewH - 40);
   ctx.textAlign = 'left';
 }
 
@@ -77,7 +80,7 @@ export function drawPartSelect(ctx, game, viewW, viewH) {
     ctx.fillText((i + 1) + '. ' + p.name, viewW / 2, y);
   });
   ctx.fillStyle = '#555';
-  ctx.fillText('Стрелки вверх/вниз + Enter, Esc — назад', viewW / 2, viewH - 40);
+  ctx.fillText('Стрелки вверх/вниз + Enter или тап по строке; тап внизу — назад', viewW / 2, viewH - 40);
   ctx.textAlign = 'left';
 }
 
@@ -89,7 +92,7 @@ export function drawComplete(ctx, game, viewW, viewH) {
   ctx.textAlign = 'center';
   ctx.fillText('Уровень пройден!', viewW / 2, viewH / 2 - 20);
   ctx.font = '16px sans-serif';
-  ctx.fillText('Enter — следующая часть, Esc — меню', viewW / 2, viewH / 2 + 20);
+  ctx.fillText('Enter или тап — следующая часть; тап справа сверху — меню', viewW / 2, viewH / 2 + 20);
   ctx.textAlign = 'left';
 }
 
@@ -102,6 +105,6 @@ export function drawFailed(ctx, game, viewW, viewH) {
   ctx.fillText('Вы погибли', viewW / 2, viewH / 2 - 20);
   ctx.fillStyle = '#0D0D0D';
   ctx.font = '16px sans-serif';
-  ctx.fillText('R — повторить, Esc — меню', viewW / 2, viewH / 2 + 20);
+  ctx.fillText('R или тап — повторить; тап справа сверху — меню', viewW / 2, viewH / 2 + 20);
   ctx.textAlign = 'left';
 }
